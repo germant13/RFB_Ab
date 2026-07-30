@@ -1,0 +1,78 @@
+# Pipeline: asociación entre ST, alelos de ABUW0143 y alelos de FhuE
+# Editar rutas y regex según tus archivos reales.
+
+project:
+  name: allele_ST_association
+  outdir: results
+  logdir: logs
+
+inputs:
+  # Archivos .clstr generados por CD-HIT.
+  abuw0143_clstr: example_data/ABUW0143.clstr
+  fhue_clstr: example_data/FhuE.clstr
+
+  # Archivo .tab de MLST sin encabezado:
+  # col1 = ruta al .fna, col2 = esquema MLST, col3 = ST, col4.. = alelos MLST.
+  mlst_table: example_data/mlst.tab
+
+# Solo se usa si mlst_parsing.format: standard_table.
+columns:
+  mlst_genome_col: genome_id
+  mlst_st_col: ST
+
+cdhit_parsing:
+  # Tus headers reales son del tipo:
+  # GCA_028444165.1_ASM2844416v1_genomic|JAOWYS010000056|h1...
+  # Esta regex toma como genome_id el accession+assembly antes del primer |:
+  # GCA_028444165.1_ASM2844416v1_genomic
+  abuw0143_genome_regex: "^(?P<genome>[^|\\s]+)"
+  fhue_genome_regex: "^(?P<genome>[^|\\s]+)"
+
+  # Usa los nombres de cluster como alelos: FhuE_C2, ABUW0143_C3, etc.
+  allele_mode: "cluster_name"
+
+  # Estos prefijos solo se usan si allele_mode: "prefix_number".
+  abuw0143_allele_prefix: "ABUW0143_A"
+  fhue_allele_prefix: "FhuE_A"
+
+mlst_parsing:
+  # Para tu archivo .tab sin encabezado.
+  format: "mlst_tab_no_header"
+
+  # Por defecto extrae el genome_id del basename del .fna y quita .fna:
+  # ABUW0143/ncbi_dataset/data/GCA_001864475.1/GCA_001864475.1_ASM186447v1_genomic.fna
+  # -> GCA_001864475.1_ASM186447v1_genomic
+  genome_regex: null
+
+  # Convierte ST numéricos: 2 -> ST2, 46 -> ST46.
+  prefix_ST: true
+
+  # Recomendado: tratar '-' como dato faltante, no como un ST real.
+  # Así esos genomas quedan en QC, pero se excluyen automáticamente de las asociaciones ST-alelo.
+  keep_unassigned_as_category: false
+  unassigned_label: "UNASSIGNED"
+
+analysis:
+  # Si true, categorías con frecuencia menor a min_category_count se agrupan como RARE.
+  collapse_rare_categories: false
+  min_category_count: 3
+  rare_label: RARE
+
+  # Para asociaciones específicas alelo-alelo.
+  min_pair_support: 2
+
+  # Permutaciones para p-value empírico. Para prueba rápida usar 999; para análisis final 9999 o más.
+  n_permutations: 9999
+  random_seed: 123
+
+  # Para gráficos, limitar categorías para no generar figuras ilegibles.
+  top_n_ST: 40
+  top_n_alleles: 40
+
+missing_values:
+  - ""
+  - "NA"
+  - "N/A"
+  - "nan"
+  - "None"
+  - "-"

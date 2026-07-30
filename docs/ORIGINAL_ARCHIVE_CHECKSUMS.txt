@@ -1,0 +1,6 @@
+# SHA-256 checksums of the four source archives used for integration
+# Generated 2026-07-30
+005512db97947c69d70b8e38ebc4dd40209da7e07248a41a50930a8e58bc63f0  allele_ST_association_pipeline_v3.zip
+c036a518814d851bf9a9a6183f2eabef1744c62b1ba6683d0ff8e7b3cd40b6f2  rif_extended_association_package.zip
+54123d388f2eb537d85fbbd689146f5c724e3675a6ceae26dad2fd56aed09df9  rif_improved_plots_scripts.zip
+fe02cb79beef1bafbef716fc24354d0f5084edf54c4a819e05d70166d82b1289  rif_closure_analyses_package(1).zip

@@ -1,0 +1,21 @@
+name: rif_phylogenomics
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  # Gubbins 3.4.3 is currently built against Python 3.10 and NumPy 1.23.
+  - python=3.10
+  - numpy=1.23.*
+  - pandas>=1.5,<2.2
+  - biopython>=1.80,<2
+  - dendropy>=5,<6
+  - mafft
+  - trimal
+  - iqtree>=2.2,<3
+  - snippy=4.6.0
+  - snp-sites
+  - gubbins=3.4.3
+  - seqkit
+  - parallel
+  - blast
+  - phipack

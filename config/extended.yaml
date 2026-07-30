@@ -1,0 +1,37 @@
+# Extended association analysis for ABUW0143-FhuE allele pairs
+# Input is the results/ directory produced by allele_ST_association_pipeline.
+
+thresholds:
+  alpha: 0.05
+
+  # Pairwise Fisher/FDR + co-occurrence marker criteria
+  min_support_lineage_marker: 10
+  min_lift_lineage_marker: 10
+  min_jaccard_lineage_marker: 0.25
+
+  # CMH/ST-controlled criteria
+  min_support_independent_20: 20
+  min_support_independent_50: 50
+  min_cmh_strata: 3
+  min_cmh_oddsratio: 1.0
+
+  # For residual analysis conditioned on ST
+  min_support_residual_analysis: 2
+  residual_q_alpha: 0.05
+
+  # For ST-specific diagnostics
+  max_pairs_for_st_diagnostics: 15
+  min_st_size_for_pair_diagnostics: 5
+  min_st_pair_support_to_show: 1
+  max_STs_for_leave_one_out: 20
+
+  # For decomposing the "Other" category in top-N stacked-bar plots
+  top_n_ST: 40
+  top_n_categories_global: 40
+  other_fraction_threshold: 0.50
+  max_categories_per_individual_ST_plot: 25
+
+plotting:
+  formats: ["png"]
+  dpi: 300
+  max_labels_to_annotate: 15

@@ -1,0 +1,86 @@
+# Closure analyses configuration. Run workflows from the repository root.
+inputs:
+  master_table: "results/02_master_table/master_ST_ABUW0143_FhuE.tsv"
+  pair_prioritization_table: "extended_association_results/01_pair_prioritization/all_pairs_annotated.tsv"
+  independent_candidates_min20: "extended_association_results/01_pair_prioritization/independent_candidates_min20.tsv"
+  independent_candidates_min50: "extended_association_results/01_pair_prioritization/independent_candidates_min50.tsv"
+  lineage_specific_markers: "extended_association_results/01_pair_prioritization/lineage_specific_markers.tsv"
+
+  # EDIT THESE PATHS FOR THE REAL DATASET.
+  genomes_dir: "example_data/genomes"
+  genome_glob: "**/*.fna"
+  ABUW0143_protein_fasta: null
+  FhuE_protein_fasta: null
+  ABUW0143_cds_fasta: null
+  FhuE_cds_fasta: null
+  reference_genome: "example_data/genomes/GCA_028444165.1_ASM2844416v1_genomic.fna"
+  ABUW0143_query_protein: null
+  FhuE_query_protein: null
+
+columns:
+  genome_id: "genome_id"
+  ST: "ST"
+  ABUW0143_allele: "ABUW0143_allele"
+  FhuE_allele: "FhuE_allele"
+  combined_profile: "ABUW0143_FhuE_profile"
+
+focal_lineages: ["ST2", "ST25", "ST79", "ST1", "ST3"]
+
+balanced_reanalysis:
+  n_iterations: 3
+  seed: 13
+  caps_per_ST: [2, 5]
+  min_ST_size: 1
+  min_pair_support_in_sample: 2
+  max_pairs_for_stability: 200
+
+pair_prioritization:
+  fisher_q_threshold: 0.05
+  lift_threshold: 10.0
+  jaccard_threshold: 0.25
+  lineage_min_support: 10
+  independent_support_thresholds: [20, 50]
+  cmh_q_threshold: 0.05
+  cmh_min_strata: 3
+  cmh_min_odds_ratio: 1.0
+
+phylogenomic_subset:
+  seed: 13
+  cap_per_focal_ST: 75
+  cap_per_background_ST: 10
+  top_background_STs: 30
+  cap_per_priority_pair: 100
+  cap_per_pair_per_ST: 20
+  include_all_candidate_pair_carriers_if_under: 100
+
+core_tree:
+  threads: 24
+  threads_per_snippy_job: 4
+  use_gubbins: true
+  iqtree_bootstrap: 1000
+  iqtree_model: "GTR+F+R"
+
+protein_trees:
+  threads: 16
+  iqtree_bootstrap: 1000
+  iqtree_model: "MFP"
+  min_ST_size_for_monophyly: 5
+
+recombination:
+  run_phi_if_cds_available: true
+
+synteny:
+  seed: 13
+  pairs_for_synteny: "independent_min50_and_top_lineage"
+  max_pairs: 8
+  carriers_per_pair: 8
+  within_ST_controls_per_pair: 4
+  background_controls_per_pair: 4
+  flank_genes: 10
+  prokka_cpus: 4
+  blastp_evalue: "1e-20"
+  min_blastp_identity: 30.0
+  min_blastp_qcov: 50.0
+
+output:
+  outdir: "closure_results"

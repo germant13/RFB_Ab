@@ -1,0 +1,35 @@
+# Generated analysis outputs
+results/*
+!results/.gitkeep
+extended_association_results/*
+!extended_association_results/.gitkeep
+improved_plots/*
+!improved_plots/.gitkeep
+closure_results/*
+!closure_results/.gitkeep
+logs/*
+!logs/.gitkeep
+
+# User data (keep directory placeholders only)
+data/genomes/*
+!data/genomes/.gitkeep
+data/reference/*
+!data/reference/.gitkeep
+data/sequences/*
+!data/sequences/.gitkeep
+data/queries/*
+!data/queries/.gitkeep
+
+# Python/editor/system
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.DS_Store
+.vscode/
+.idea/
+
+# Conda and temporary files
+.conda/
+*.log
+*.tmp
+*.bak

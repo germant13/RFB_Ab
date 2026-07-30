@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "Please cite the associated manuscript and this software release when using this workflow."
+title: "ABUW0143-FhuE ST-allele association and closure-analysis pipeline"
+type: software
+version: 1.0.0
+date-released: 2026-07-30
+authors:
+  - family-names: Traglia
+    given-names: Germán Matías
